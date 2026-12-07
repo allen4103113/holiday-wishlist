@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>團內假日活動許願清單</title>
+<style>
+:root{--ink:#2b2a26;--mute:#7a756a;--line:#e0dbd0;--bg:#f4f2ed;--paper:#fcfbf8;--accent:#6b705c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 20px 56px}
+.hero{background:#6f6a5e center/cover no-repeat;color:#fff;min-height:440px;display:flex;align-items:flex-end;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f1c1699,#1f1c1611 70%)}
+.hero .wrap{position:relative;width:100%;padding-top:60px;padding-bottom:32px}
+.kicker{font-size:12px;letter-spacing:.35em;margin:0 0 10px;opacity:.9}
+.hero h1{margin:0;font-size:44px;letter-spacing:.04em;font-weight:800;line-height:1.25}
+#upd{margin:8px 0 22px;font-size:13px;opacity:.9}
+.stats{display:flex;flex-wrap:wrap}
+.stat{padding:0 28px;border-left:1px solid #ffffff77}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font-size:28px;line-height:1.2;font-weight:600}
+.stat small{font-size:12px;letter-spacing:.1em}
+#gapbar{display:none;margin:24px 0 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid #a9805b;padding:13px 18px;font-size:14px}
+#gapbar b{color:#8a603c}
+.title{margin:36px 0 14px;font-size:30px;font-weight:900;letter-spacing:.06em;line-height:1.2}
+.title small{display:block;font-size:11px;font-weight:400;letter-spacing:.35em;color:var(--mute);margin-bottom:4px}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.poster{font:inherit;border:0;cursor:pointer;color:#fff;text-align:left;height:250px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:#8a8476 center/cover no-repeat;transition:.2s}
+.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1f1c16cc,#1f1c1622 60%,#1f1c1666)}
+.poster>*{position:relative}
+.poster b{font-size:44px;font-weight:900;line-height:1}
+.poster span{font-size:19px;font-weight:900;letter-spacing:.08em;line-height:1.35}
+.poster i{display:block;width:28px;height:4px;margin-bottom:8px}
+.poster:hover{transform:translateY(-4px)}
+.poster.on{outline:3px solid var(--ink);outline-offset:2px}
+.main{display:grid;grid-template-columns:1fr 290px;gap:32px;margin-top:14px;align-items:start}
+.main>div{min-width:0}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid #cdc7b9;background:transparent;color:var(--ink);border-radius:2px;padding:4px 13px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sec{margin-top:30px}
+.sec h2{margin:0 0 12px;height:128px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;color:#fff;font-size:22px;letter-spacing:.12em;background:linear-gradient(0deg,#1f1c1699,#1f1c1611),var(--img) center/cover no-repeat,#8a8476}
+.sec h2 em{font-style:normal;font-size:12px;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+.card:hover{border-color:#a8a18f}
+.card .t{font-weight:700;font-size:15px;line-height:1.45}
+.date{align-self:flex-start;font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:1px 9px}
+.date.no{background:transparent;color:#a39d8f;font-weight:400;border:1px dashed #cdc7b9}
+.card .f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.av{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.who{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute)}
+.who i{width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.lk{display:flex;gap:5px;flex-wrap:wrap}
+.lk a{font-size:12px;text-decoration:none;color:var(--ink);border:1px solid #cdc7b9;border-radius:2px;padding:2px 10px}
+.lk a:hover{background:var(--ink);color:#fff}
+.nolink{font-size:12px;color:#bdb7a8}
+.side .box{background:var(--paper);border:1px solid var(--line);padding:16px 18px;margin-bottom:16px}
+.side h3{margin:0 0 10px;font-size:15px;letter-spacing:.1em}
+.up{display:flex;gap:12px;font-size:13px;margin:8px 0}
+.up b{flex:none;min-width:66px}
+.hb{margin:11px 0}
+.hb .top{display:flex;justify-content:space-between;font-size:13px}
+.hb .bar{height:3px;background:#e8e4da;margin-top:5px}
+.hb .bar i{display:block;height:100%;background:var(--accent)}
+.gap{border:1px solid #c9a98a;color:#8a603c;font-size:11px;padding:0 6px;margin-left:6px}
+.cm{font-size:13px;margin:8px 0}
+.cm .who{margin-right:6px}
+.none{color:#9d978a;font-size:13px}
+.foot{margin-top:36px;color:#9d978a;font-size:12px;text-align:center}
+#err{display:none;margin:20px 0;background:#f6e5df;border:1px solid #e3c2b6;padding:12px}
+summary{cursor:pointer;font-weight:700;font-size:15px;letter-spacing:.1em}
+.side details[open] summary{margin-bottom:10px}
+@media(max-width:860px){
+ .wall{grid-template-columns:repeat(3,1fr)}.poster{height:200px}
+ .main{grid-template-columns:minmax(0,1fr);gap:4px}
+ .side{order:-1}.side .box{margin-bottom:10px;padding:11px 14px}.side h3{margin-bottom:4px}
+}
+@media(max-width:600px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .hero{min-height:320px}
+ .hero .wrap{padding-bottom:18px}
+ .hero h1{font-size:28px}
+ .stats{display:grid;grid-template-columns:repeat(4,1fr)}
+ .stat{padding:0 4px;text-align:center}.stat:first-child{padding-left:4px}
+ .stat b{font-size:21px}.stat small{font-size:10.5px;letter-spacing:0;display:block}
+ #gapbar{margin-top:12px;padding:10px 12px;font-size:13px}
+ .title{font-size:22px;margin-top:24px}
+ .wall{grid-template-columns:repeat(2,1fr)}.poster{height:160px;padding:10px}.poster b{font-size:32px}.poster span{font-size:15px}
+ .filters{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -14px;padding:8px 14px;border-bottom:1px solid var(--line)}
+ .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .row::-webkit-scrollbar{display:none}
+ .chip{flex:none;padding:6px 12px}
+ .sec{margin-top:18px}.sec h2{height:96px;font-size:18px;padding:12px 14px}
+ .cards{grid-template-columns:minmax(0,1fr);gap:8px}
+ .card{gap:8px;overflow-wrap:anywhere}
+ .card .f{flex-wrap:wrap}
+ .lk a{padding:5px 11px}
+}
+@media print{.filters{display:none}}
+</style></head><body>
+<div class="hero" id="hero"><div class="wrap">
+  <p class="kicker">LET'S GO TOGETHER</p>
+  <h1>團內假日活動<br>許願清單</h1>
+  <p id="upd">讀取中…</p>
+  <div class="stats" id="stats"></div>
+</div></div>
+<div class="wrap">
+  <div id="err">讀不到資料，請稍後重新整理。（若持續失敗，請通知團主）</div>
+  <div id="gapbar"></div>
+
+  <h2 class="title"><small>WHERE TO GO</small>這次想玩什麼？</h2>
+  <div class="wall" id="wall"></div>
+
+  <h2 class="title" id="listTop"><small>WISHLIST</small>許願清單</h2>
+  <div class="main">
+    <div>
+      <div class="filters"><div class="row" id="fType"></div><div class="row" id="fPerson"></div></div>
+      <div id="list"></div>
+    </div>
+    <div class="side">
+      <div class="box"><h3>接下來的日期</h3><div id="upcoming"></div></div>
+      <details class="box" id="heatbox" open><summary>類型熱度</summary><div id="heat"></div></details>
+      <div class="box"><h3>想補充的話</h3><div id="cm"></div></div>
+    </div>
+  </div>
+  <div class="foot">資料來自 Google 表單與試算表，重新整理即更新 ・ 類型為依活動名稱關鍵字自動歸類，僅供參考 ・ 照片：Unsplash</div>
+</div>
+
+<script>
+// 資料由 Apps Script 後台提供；網頁裡沒有試算表 ID，也拿不到電子郵件
+// 試算表分頁「排程」：A 活動名稱、B 日期、C 類型(選填)。日期和分類都在那裡改，不用動程式
+const API="https://script.google.com/macros/s/AKfycbz-Rn8KkhH8kENNCO4S9_iXZ5uCFVISMyUumMP0FHGS8dp3s1zUTJJz-wJDDA02xDnLsw/exec";
+const photo=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop&sat=-25`;
+document.getElementById("hero").style.backgroundImage=`url("${photo("1539635278303-d4002c07eae3",1800)}")`;
+const CATS=[
+ {n:"戶外踏青",k:"#6b7f58",p:"1551632811-561732d1e306",v:/戶外|踏青/,a:/劍潭山|爬山|河濱|露營|騎腳踏車|健行|野餐|登山/},
+ {n:"運動體驗",k:"#5b7c93",p:"1522163182402-834f871fd851",v:/運動/,a:/攀岩|抱石|溜冰|射箭|滑雪|球類|羽球|籃球/},
+ {n:"泡湯／溫泉",k:"#b57a6a",p:"1540555700478-4be289fbecef",v:/泡湯|溫泉/,a:/泡湯|溫泉/},
+ {n:"美食聚餐",k:"#c08a3e",p:"1504674900247-0877df9cc836",v:/美食/,a:/吃到飽|燒烤|餐廳|下午茶|美食|火鍋/},
+ {n:"室內休閒",k:"#7f6d8e",p:"1610890716171-6b1bb98ffd09",v:/桌遊|電玩|室內休閒/,a:/高爾夫|電玩|桌遊|KTV|保齡/},
+ {n:"展覽／電影／音樂",k:"#a65f78",p:"1518998053901-5348d3961a04",v:/展覽|電影/,a:/展|市集|天文館|電影|演唱會/},
+ {n:"密室逃脫／體驗",k:"#4f8079",p:"1529156069898-49953e39b3ac",v:/密室/,a:/密室|手作|VR/},
+ {n:"小旅行",k:"#b5653b",p:"1469854523086-cc02fe5d8800",v:/小旅行/,a:/六福村|淡水|八里|十三行|一日遊|過夜/},
+ {n:"節慶活動",k:"#9c4a42",p:"1512389142860-9c449e58a543",v:/節慶|聖誕|跨年/,a:/聖誕|耶誕|跨年|史努比|光影|派對|聖誕樹/}];
+const OTHER={n:"其他",k:"#7a756a",p:"1511632765486-a01980e01a18"};
+const catOf=n=>CATS.find(c=>c.n===n)||OTHER;
+const PAL=["#5f7282","#a06f66","#6b705c","#a9805b","#7d6b7d","#58807a","#8c5a4a","#7a7f4f"];
+const KNOWN={Allen:"#5f7282",Linda:"#a06f66",Julia:"#6b705c","抹茶":"#a9805b"};
+const colorOf=p=>KNOWN[p]||PAL[[...p].reduce((s,c)=>s+c.charCodeAt(0),0)%PAL.length];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const linkLabel=u=>/instagram/.test(u)?"Instagram":/facebook/.test(u)?"Facebook":/threads/.test(u)?"Threads":/youtube|youtu\.be/.test(u)?"YouTube":"網頁";
+const who=p=>`<span class="who"><i style="background:${colorOf(p)}">${esc([...p][0])}</i>${esc(p)}</span>`;
+const val=c=>(c&&c.v!=null?String(c.v):"").trim();
+const norm=s=>s.replace(/\s+/g," ").trim();
+
+let D=[],people=[],ft="",fp="",PLAN={};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+function fail(){document.getElementById("err").style.display="block";document.getElementById("upd").textContent=""}
+window.__cb=r=>{try{
+ r.plan.forEach(c=>{const n=norm(val(c[0]));if(n)PLAN[n]={date:parseDate(c[1]),type:val(c[2])}});
+ build(r.rows);
+}catch(e){fail()}};
+// 不帶登入身分讀取，避免訪客登入多個 Google 帳號時被導到錯誤頁
+addEventListener("load",()=>fetch(API,{credentials:"omit"}).then(r=>r.text()).then(t=>__cb(JSON.parse(t.slice(5,-1)))).catch(fail));
+
+function parseDate(c){
+ const s=val(c);let m=s.match(/^Date\((\d+),(\d+),(\d+)/);
+ if(m)return new Date(+m[1],+m[2],+m[3]);
+ m=s.match(/(?:(\d{4})[\/\-.])?(\d{1,2})[\/\-.](\d{1,2})/);
+ return m?new Date(+(m[1]||now.getFullYear()),m[2]-1,+m[3]):null;
+}
+// 排程分頁優先；沒填的話，名稱寫到聖誕／跨年先暫定
+function dateOf(name){
+ if(PLAN[name]&&PLAN[name].date)return{d:PLAN[name].date,guess:false};
+ if(/跨年/.test(name))return{d:new Date(now.getFullYear(),11,31),guess:true};
+ if(/聖誕|耶誕/.test(name))return{d:new Date(now.getFullYear(),11,25),guess:true};
+ return null;
+}
+const fmt=w=>`${w.d.getMonth()+1}/${w.d.getDate()}（${"日一二三四五六"[w.d.getDay()]}）${w.guess?" 暫定":""}`;
+function classify(n){
+ const t=PLAN[n]&&PLAN[n].type;
+ if(t){const c=CATS.find(c=>c.n===t||c.v.test(t));if(c)return c.n}
+ return (CATS.find(c=>c.a.test(n))||OTHER).n;
+}
+
+// 手機上類型熱度預設收合，讓清單先出現
+if(matchMedia("(max-width:860px)").matches)document.getElementById("heatbox").open=false;
+
+function build(rows){
+ const acts=new Map(),latest={},comments=[],ppl=new Set();
+ rows.forEach(r=>{
+  const p=val(r[5]);if(!p)return;ppl.add(p);
+  if(val(r[3]))latest[p]=val(r[3]);
+  if(val(r[4]))comments.push([p,val(r[4])]);
+  [[1,2],[7,8],[9,10],[11,12]].forEach(([a,l])=>{
+   const name=norm(val(r[a]));if(!name)return;
+   const urls=val(r[l]).match(/https?:\/\/[^\s、，,]+/g)||[];
+   const o=acts.get(name)||{name,people:[],links:[]};
+   if(!o.people.includes(p))o.people.push(p);
+   urls.forEach(u=>{if(!o.links.includes(u))o.links.push(u)});
+   acts.set(name,o);
+  });
+ });
+ D=[...acts.values()].map(o=>({...o,type:classify(o.name),when:dateOf(o.name)}));
+ people=[...ppl];
+ const votes=CATS.map(c=>({...c,v:Object.values(latest).filter(t=>c.v.test(t)).length,has:D.some(d=>d.type===c.n)}));
+ const gaps=votes.filter(x=>x.v>0&&!x.has).sort((a,b)=>b.v-a.v);
+ const last=rows.length?rows[rows.length-1][0]:null;
+ document.getElementById("upd").textContent="最近一筆回覆："+((last&&(last.f||last.v))||"—");
+ document.getElementById("stats").innerHTML=
+  `<div class="stat"><b>${D.length}</b><small>個許願活動</small></div>`+
+  `<div class="stat"><b>${people.length}</b><small>位夥伴填寫</small></div>`+
+  `<div class="stat"><b>${votes.filter(x=>x.has).length}</b><small>種活動類型</small></div>`+
+  `<div class="stat"><b>${comments.length}</b><small>則補充</small></div>`;
+ if(gaps.length){const g=document.getElementById("gapbar");g.style.display="block";
+  g.innerHTML=`<b>大家想要、但還沒人提活動：</b>${gaps.map(x=>`${x.n}（${x.v} 票）`).join("、")}　—　有想法的話，快到表單補一個！`}
+ document.getElementById("heat").innerHTML=votes.filter(x=>x.v>0||x.has).sort((a,b)=>b.v-a.v).map(x=>
+  `<div class="hb"><div class="top"><span>${x.n}${x.has?"":'<span class="gap">缺提案</span>'}</span><b>${x.v}</b></div><div class="bar"><i style="width:${Math.max(x.v,0)/Math.max(people.length,1)*100}%"></i></div></div>`).join("")||'<span class="none">—</span>';
+ document.getElementById("cm").innerHTML=comments.length?comments.map(([p,t])=>`<div class="cm">${who(p)}${esc(t)}</div>`).join(""):'<span class="none">目前沒有人補充</span>';
+ draw();
+}
+function chips(id,items,cur,set){const el=document.getElementById(id);el.innerHTML="";
+ items.forEach(([label,v])=>{const b=document.createElement("button");b.className="chip"+(cur===v?" on":"");b.textContent=label;b.onclick=()=>{set(cur===v&&v!==""?"":v);draw()};el.appendChild(b)})}
+function drawWall(){
+ const el=document.getElementById("wall");el.innerHTML="";
+ [...CATS,OTHER].forEach(c=>{
+  const count=D.filter(d=>d.type===c.n).length;if(!count)return;
+  const b=document.createElement("button");b.className="poster"+(ft===c.n?" on":"");
+  b.style.backgroundImage=`url("${photo(c.p,500)}")`;
+  b.innerHTML=`<b>${count}</b><span><i style="background:${c.k}"></i>${c.n.replace("展覽／電影／音樂","展覽<br>電影・音樂")}</span>`;
+  b.onclick=()=>{ft=ft===c.n?"":c.n;draw();if(ft)document.getElementById("listTop").scrollIntoView({behavior:"smooth"})};
+  el.appendChild(b);
+ });
+}
+function draw(){
+ const types=[...new Set(D.map(d=>d.type))];
+ const keep=["fType","fPerson"].map(i=>document.getElementById(i).scrollLeft);
+ requestAnimationFrame(()=>["fType","fPerson"].forEach((i,k)=>document.getElementById(i).scrollLeft=keep[k]));
+ chips("fType",[["全部類型",""],...types.map(t=>[t+" "+D.filter(d=>d.type===t).length,t])],ft,v=>ft=v);
+ chips("fPerson",[["所有人",""],...people.map(p=>[p+" "+D.filter(d=>d.people.includes(p)).length,p])],fp,v=>fp=v);
+ const list=D.filter(d=>(!ft||d.type===ft)&&(!fp||d.people.includes(fp)));
+ drawWall();
+ const soon=list.filter(d=>d.when&&d.when.d>=today).sort((a,b)=>a.when.d-b.when.d);
+ document.getElementById("upcoming").innerHTML=soon.map(d=>`<div class="up"><b>${d.when.d.getMonth()+1}/${d.when.d.getDate()}</b><span>${esc(d.name)}${d.when.guess?"（暫定）":""}</span></div>`).join("")||'<span class="none">還沒有排定日期</span>';
+ const by={};list.forEach(d=>(by[d.type]=by[d.type]||[]).push(d));
+ const order=[...CATS.map(c=>c.n),"其他"].filter(n=>by[n]);
+ document.getElementById("list").innerHTML=order.map(n=>{const c=catOf(n);
+  return `<div class="sec"><h2 style="--img:url('${photo(c.p,900).replace(/&/g,"&amp;")}')">${n}<em>${by[n].length} 個</em></h2><div class="cards">`+
+  by[n].sort((a,b)=>b.people.length-a.people.length).map(d=>
+   `<div class="card">${d.when?`<span class="date">${fmt(d.when)}</span>`:'<span class="date no">日期未定</span>'}<div class="t">${esc(d.name)}</div><div class="f"><div class="av">${d.people.map(who).join("")}</div><div class="lk">${d.links.length?d.links.map(u=>`<a target="_blank" rel="noopener" href="${esc(u)}">${linkLabel(u)} ↗</a>`).join(""):'<span class="nolink">無連結</span>'}</div></div></div>`).join("")+
+  `</div></div>`}).join("")||'<p class="none">沒有符合的活動</p>';
+}
+</script></body></html>
