@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<title>團內假日活動許願清單</title>
+<title>假日活動許願清單</title>
 <style>
 :root{--ink:#2b2a26;--mute:#7a756a;--line:#e0dbd0;--bg:#f4f2ed;--paper:#fcfbf8;--accent:#6b705c}
 *{box-sizing:border-box}
@@ -17,7 +17,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC"
 .stat:first-child{padding-left:0;border-left:0}
 .stat b{display:block;font-size:28px;line-height:1.2;font-weight:600}
 .stat small{font-size:12px;letter-spacing:.1em}
-#gapbar{display:none;margin:24px 0 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid #a9805b;padding:13px 18px;font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.06em;padding:8px 18px;border:1px solid var(--ink);color:var(--ink);border-radius:2px;white-space:nowrap}
+.btn.main-btn{background:var(--ink);color:#fff}
+.btn:hover{opacity:.82}
+@media(max-width:600px){.acts{width:100%}.btn{flex:1;text-align:center;padding:10px}}
+#gapbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:24px 0 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid #a9805b;padding:13px 18px;font-size:14px}
 #gapbar b{color:#8a603c}
 .title{margin:36px 0 14px;font-size:30px;font-weight:900;letter-spacing:.06em;line-height:1.2}
 .title small{display:block;font-size:11px;font-weight:400;letter-spacing:.35em;color:var(--mute);margin-bottom:4px}
@@ -100,13 +105,19 @@ summary{cursor:pointer;font-weight:700;font-size:15px;letter-spacing:.1em}
 </style></head><body>
 <div class="hero" id="hero"><div class="wrap">
   <p class="kicker">LET'S GO TOGETHER</p>
-  <h1>團內假日活動<br>許願清單</h1>
+  <h1>假日活動<br>許願清單</h1>
   <p id="upd">讀取中…</p>
   <div class="stats" id="stats"></div>
 </div></div>
 <div class="wrap">
   <div id="err">讀不到資料，請稍後重新整理。（若持續失敗，請通知團主）</div>
-  <div id="gapbar"></div>
+  <div id="gapbar">
+    <div id="gaptext">想到想玩的活動，就來許個願！</div>
+    <div class="acts">
+      <a class="btn main-btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfpnRmzer0OS7tQkMSX7XP0bKWGgHKYt1hu2gM27CB_Y7T4HA/viewform">去填表單 ↗</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1Im_d9FnbXq8oSKbQwVgP2jkYqc3ejzGh51YWQPO4CcE/edit?gid=0#gid=0">月行事曆 ↗</a>
+    </div>
+  </div>
 
   <h2 class="title"><small>WHERE TO GO</small>這次想玩什麼？</h2>
   <div class="wall" id="wall"></div>
@@ -213,8 +224,7 @@ function build(rows){
   `<div class="stat"><b>${people.length}</b><small>位夥伴填寫</small></div>`+
   `<div class="stat"><b>${votes.filter(x=>x.has).length}</b><small>種活動類型</small></div>`+
   `<div class="stat"><b>${comments.length}</b><small>則補充</small></div>`;
- if(gaps.length){const g=document.getElementById("gapbar");g.style.display="block";
-  g.innerHTML=`<b>大家想要、但還沒人提活動：</b>${gaps.map(x=>`${x.n}（${x.v} 票）`).join("、")}　—　有想法的話，快到表單補一個！`}
+ if(gaps.length)document.getElementById("gaptext").innerHTML=`<b>大家想要、但還沒人提活動：</b>${gaps.map(x=>`${x.n}（${x.v} 票）`).join("、")}`;
  document.getElementById("heat").innerHTML=votes.filter(x=>x.v>0||x.has).sort((a,b)=>b.v-a.v).map(x=>
   `<div class="hb"><div class="top"><span>${x.n}${x.has?"":'<span class="gap">缺提案</span>'}</span><b>${x.v}</b></div><div class="bar"><i style="width:${Math.max(x.v,0)/Math.max(people.length,1)*100}%"></i></div></div>`).join("")||'<span class="none">—</span>';
  document.getElementById("cm").innerHTML=comments.length?comments.map(([p,t])=>`<div class="cm">${who(p)}${esc(t)}</div>`).join(""):'<span class="none">目前沒有人補充</span>';
