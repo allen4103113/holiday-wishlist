@@ -162,7 +162,7 @@ window.__cb=r=>{try{
  build(r.rows);
 }catch(e){fail()}};
 // 不帶登入身分讀取，避免訪客登入多個 Google 帳號時被導到錯誤頁
-addEventListener("load",()=>fetch(API,{credentials:"omit"}).then(r=>r.text()).then(t=>__cb(JSON.parse(t.slice(5,-1)))).catch(fail));
+fetch(API,{credentials:"omit"}).then(r=>r.text()).then(t=>__cb(JSON.parse(t.slice(5,-1)))).catch(fail);
 
 function parseDate(c){
  const s=val(c);let m=s.match(/^Date\((\d+),(\d+),(\d+)/);
