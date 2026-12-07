@@ -100,8 +100,8 @@ body.ann{cursor:crosshair}
       <div class="top" id="top" data-zone="最佳日期"></div>
       <button class="wide fill" id="shot" data-zone="存總表圖">📸 一鍵存整月總表</button>
       <button class="wide" id="nudge" data-zone="催填按鈕">⏰ 複製催填提醒</button>
-      <div id="list" data-zone="各日期結果"></div>
-      <details class="r" data-zone="全員一覽"><summary><b>全員一覽</b></summary><div id="mx"></div></details>
+      <p class="lab">👇 點日期看詳細名單</p><div class="g" style="margin:0 0 10px;font-size:12px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap"><span><i style="background:var(--A)"></i>整天</span><span><i style="background:var(--D)"></i>白天</span><span><i style="background:var(--N)"></i>晚上</span><span><i style="background:var(--X)"></i>不行</span><span><i style="background:#e8e4da"></i>沒填</span></div><div id="list" data-zone="各日期結果"></div>
+      <details class="r" data-zone="全員一覽" open><summary><b>全員一覽</b></summary><div id="mx"></div></details>
     </div>
   </div>
 </div>
@@ -159,7 +159,7 @@ function draw(){
   ${others?`<div class="on-notes">${others}</div>`:""}</div>`}).join("");
  const top=best();
  $("top").innerHTML=top.map((x,i)=>`<div>${["🥇","🥈","🥉"][i]}<b>${md(x)}</b>週${W[x.d.getDay()]}・${can(x)} 人可以</div>`).join("")||'<div style="grid-column:1/-1">這個月還沒有人填</div>';
- $("list").innerHTML=list.map(x=>`<details class="r"><summary><b>${md(x)}（${W[x.d.getDay()]}）</b><span class="bar">${["A","D","N"].map(k=>`<i style="width:${who(x,k).length/P.length*100}%;background:var(--${k})"></i>`).join("")}</span><span class="cnt">${can(x)}/${P.length}</span></summary>
+ $("list").innerHTML=list.map(x=>`<details class="r"><summary><b>${md(x)}（${W[x.d.getDay()]}）</b><span class="bar">${["A","D","N","X"].map(k=>`<i style="width:${who(x,k).length/P.length*100}%;background:var(--${k})"></i>`).join("")}</span><span class="cnt">${can(x)}/${P.length}</span></summary>
   ${["A","D","N","X","U"].map(k=>{const w=who(x,k);return w.length?`<div class="g"><i style="background:var(--${k})"></i>${k==="U"?"沒填":S[k][0]}：${w.map(esc).join("、")}</div>`:""}).join("")}
   ${Object.entries(x.note).filter(([,t])=>t).map(([p,t])=>`<div class="g">💬 ${esc(p)}：${esc(t)}</div>`).join("")}${x.memo?`<div class="g">💬 ${esc(x.memo)}</div>`:""}
   <button class="invite" data-invite="${DAYS.indexOf(x)}">🎉 揪這天</button></details>`).join("");
