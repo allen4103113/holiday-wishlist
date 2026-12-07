@@ -45,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC"
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sec{margin-top:30px}
-.sec h2{margin:0 0 12px;height:128px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;color:#fff;font-size:22px;letter-spacing:.12em;background:linear-gradient(0deg,#1f1c1699,#1f1c1611),var(--img) center/cover no-repeat,#8a8476}
+.sec h2{margin:0 0 12px;height:128px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 18px;color:#fff;font-size:22px;letter-spacing:.12em;background:linear-gradient(0deg,#1f1c1699,#1f1c1611),var(--img) center var(--y,50%)/cover no-repeat,#8a8476}
 .sec h2 em{font-style:normal;font-size:12px;font-weight:400}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
 .card{border:1px solid var(--line);background:var(--paper);border-radius:2px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;transition:.15s}
@@ -104,20 +104,58 @@ summary{cursor:pointer;font-weight:700;font-size:15px;letter-spacing:.1em}
  .lk a{padding:5px 11px}
 }
 @media print{.filters{display:none}}
+
+/* ── 減法版 ── */
+.hero{min-height:300px}
+.slogan{margin-bottom:0}
+#gapbar{display:block;background:none;border:0;padding:0;margin-top:18px}
+.gaphead{font-size:14px;font-weight:700;color:#8a603c;margin-bottom:8px}
+.invites{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.invite{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px dashed #c9a98a;padding:10px 12px;line-height:1.4}
+.invite b{display:block;font-size:14px}
+.invite small{font-size:12px;color:#8a603c}
+.poster{height:210px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.sec{margin-top:22px}
+.sec h2{height:auto;display:flex;justify-content:flex-start;align-items:center;gap:10px;background:none;color:var(--ink);padding:0 0 0 10px;margin-bottom:8px;border-left:4px solid var(--k);font-size:16px;line-height:1.3}
+.sec h2 em{color:var(--mute)}
+.card{gap:8px;padding:12px 14px}
+@media(max-width:600px){
+ .hero{min-height:200px}.hero .wrap{padding-top:28px;padding-bottom:16px}.kicker{display:none}
+ .invite{padding:8px}.invite b{font-size:13px}
+ .title{margin-top:20px}.title small{display:none}
+ .wall{grid-template-columns:repeat(3,1fr);gap:6px}
+ .poster{height:96px;padding:8px}.poster b{font-size:22px}.poster span{font-size:12.5px;letter-spacing:0}.poster i{display:none}
+ .sec{margin-top:16px}.sec h2{height:auto;font-size:15px;padding:0 0 0 9px}
+ .filters{padding:8px 14px}
+ .side .up{margin:3px 0}.side .up span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.side .up b{min-width:42px}
+}
+.main{display:block}
+#soonbox{margin-top:28px}
+#soonbox .box{margin-bottom:0}
+/* 電腦版：分類照片橫幅（手機維持小標題） */
+@media(min-width:601px){
+ .sec{margin-top:30px}
+ .sec h2{height:128px;align-items:flex-end;justify-content:space-between;padding:14px 18px;margin-bottom:12px;border-left:0;color:#fff;font-size:22px;background:linear-gradient(0deg,#1f1c1699,#1f1c1611),var(--img) center var(--y,50%)/cover no-repeat,#8a8476}
+ .sec h2 em{color:#fff}
+}
+/* 手機版：矮版照片橫幅 */
+@media(max-width:600px){
+ .sec h2{height:60px;align-items:center;justify-content:space-between;padding:0 14px;border-left:0;color:#fff;font-size:16px;background:linear-gradient(90deg,#1f1c16b3,#1f1c1633),var(--img) center var(--y,50%)/cover no-repeat,#8a8476}
+ .sec h2 em{color:#fff}
+}
 </style></head><body>
 <div class="hero" id="hero"><div class="wrap">
   <p class="kicker">LET'S GO TOGETHER</p>
   <h1>活動許願網站</h1>
   <p class="slogan">🌠 只要你積極許願！！Allen 就會實現你的願望喔～ 🧞‍♂️✨</p>
-  <p id="upd">讀取中…</p>
-  <div class="stats" id="stats"></div>
 </div></div>
 <div class="wrap">
   <div id="err">讀不到資料，請稍後重新整理。（若持續失敗，請通知團主）</div>
   <div id="gapbar">
     <div id="gaptext">想到想玩的活動，就來許個願！</div>
     <div class="acts">
-      <a class="btn main-btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfpnRmzer0OS7tQkMSX7XP0bKWGgHKYt1hu2gM27CB_Y7T4HA/viewform">去填表單 ↗</a>
+      <a class="btn main-btn" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfpnRmzer0OS7tQkMSX7XP0bKWGgHKYt1hu2gM27CB_Y7T4HA/viewform">去許願活動 ↗</a>
       <a class="btn" href="calendar.html">📅 填有空時間</a>
     </div>
   </div>
@@ -125,16 +163,18 @@ summary{cursor:pointer;font-weight:700;font-size:15px;letter-spacing:.1em}
   <h2 class="title"><small>WHERE TO GO</small>這次想玩什麼？</h2>
   <div class="wall" id="wall"></div>
 
-  <h2 class="title" id="listTop"><small>WISHLIST</small>許願清單</h2>
+  <div class="side" id="soonbox">
+      <div class="box"><h3>接下來的日期</h3><div id="upcoming"></div></div>
+  </div>
+
+  <h2 class="title" id="listTop"><small>WISHLIST</small>已許願清單</h2>
   <div class="main">
     <div>
-      <div class="filters"><div class="row" id="fType"></div><div class="row" id="fPerson"></div></div>
+      <div class="filters"><div class="row" id="fPerson"></div></div>
       <div id="list"></div>
     </div>
     <div class="side">
-      <div class="box"><h3>接下來的日期</h3><div id="upcoming"></div></div>
-      <details class="box" id="heatbox" open><summary>類型熱度</summary><div id="heat"></div></details>
-      <div class="box"><h3>想補充的話</h3><div id="cm"></div></div>
+      <div class="box" id="cmbox" hidden><h3>想補充的話</h3><div id="cm"></div></div>
     </div>
   </div>
   <div class="foot">資料來自 Google 表單與試算表，重新整理即更新 ・ 類型為依活動名稱關鍵字自動歸類，僅供參考 ・ 照片：Unsplash</div>
@@ -148,7 +188,7 @@ const photo=(id,w)=>`https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=fo
 document.getElementById("hero").style.backgroundImage=`url("${photo("1539635278303-d4002c07eae3",1800)}")`;
 const CATS=[
  {n:"戶外踏青",k:"#6b7f58",p:"1551632811-561732d1e306",v:/戶外|踏青/,a:/劍潭山|爬山|河濱|露營|騎腳踏車|健行|野餐|登山/},
- {n:"運動體驗",k:"#5b7c93",p:"1522163182402-834f871fd851",v:/運動/,a:/攀岩|抱石|溜冰|射箭|滑雪|球類|羽球|籃球/},
+ {n:"運動體驗",k:"#5b7c93",p:"1522163182402-834f871fd851",y:"26%",v:/運動/,a:/攀岩|抱石|溜冰|射箭|滑雪|球類|羽球|籃球/},
  {n:"泡湯／溫泉",k:"#b57a6a",p:"1540555700478-4be289fbecef",v:/泡湯|溫泉/,a:/泡湯|溫泉/},
  {n:"美食聚餐",k:"#c08a3e",p:"1504674900247-0877df9cc836",v:/美食/,a:/吃到飽|燒烤|餐廳|下午茶|美食|火鍋/},
  {n:"室內休閒",k:"#7f6d8e",p:"1610890716171-6b1bb98ffd09",v:/桌遊|電玩|室內休閒/,a:/高爾夫|電玩|桌遊|KTV|保齡/},
@@ -170,7 +210,7 @@ const norm=s=>s.replace(/\s+/g," ").trim();
 let D=[],people=[],ft="",fp="",PLAN={};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 
-function fail(){document.getElementById("err").style.display="block";document.getElementById("upd").textContent=""}
+function fail(){document.getElementById("err").style.display="block";}
 window.__cb=r=>{try{
  r.plan.forEach(c=>{const n=norm(val(c[0]));if(n)PLAN[n]={date:parseDate(c[1]),type:val(c[2])}});
  build(r.rows);
@@ -198,9 +238,6 @@ function classify(n){
  return (CATS.find(c=>c.a.test(n))||OTHER).n;
 }
 
-// 手機上類型熱度預設收合，讓清單先出現
-if(matchMedia("(max-width:860px)").matches)document.getElementById("heatbox").open=false;
-
 function build(rows){
  const acts=new Map(),latest={},comments=[],ppl=new Set();
  rows.forEach(r=>{
@@ -220,17 +257,10 @@ function build(rows){
  people=[...ppl];
  const votes=CATS.map(c=>({...c,v:Object.values(latest).filter(t=>c.v.test(t)).length,has:D.some(d=>d.type===c.n)}));
  const gaps=votes.filter(x=>x.v>0&&!x.has).sort((a,b)=>b.v-a.v);
- const last=rows.length?rows[rows.length-1][0]:null;
- document.getElementById("upd").textContent="最近一筆回覆："+((last&&(last.f||last.v))||"—");
- document.getElementById("stats").innerHTML=
-  `<div class="stat"><b>${D.length}</b><small>個許願活動</small></div>`+
-  `<div class="stat"><b>${people.length}</b><small>位夥伴填寫</small></div>`+
-  `<div class="stat"><b>${votes.filter(x=>x.has).length}</b><small>種活動類型</small></div>`+
-  `<div class="stat"><b>${comments.length}</b><small>則補充</small></div>`;
- if(gaps.length)document.getElementById("gaptext").innerHTML=`<b>大家想要、但還沒人提活動：</b>${gaps.map(x=>`${x.n}（${x.v} 票）`).join("、")}`;
- document.getElementById("heat").innerHTML=votes.filter(x=>x.v>0||x.has).sort((a,b)=>b.v-a.v).map(x=>
-  `<div class="hb"><div class="top"><span>${x.n}${x.has?"":'<span class="gap">缺提案</span>'}</span><b>${x.v}</b></div><div class="bar"><i style="width:${Math.max(x.v,0)/Math.max(people.length,1)*100}%"></i></div></div>`).join("")||'<span class="none">—</span>';
- document.getElementById("cm").innerHTML=comments.length?comments.map(([p,t])=>`<div class="cm">${who(p)}${esc(t)}</div>`).join(""):'<span class="none">目前沒有人補充</span>';
+ const form=document.querySelector(".main-btn").href;
+ if(gaps.length)document.getElementById("gaptext").innerHTML=`<div class="gaphead">大家想去，還沒人提案</div><div class="invites">${gaps.map(x=>`<a class="invite" target="_blank" rel="noopener" href="${form}"><b>${x.n.replace("／體驗","")}</b><small>${x.v} 人想去 ＋</small></a>`).join("")}</div>`;
+ document.getElementById("cmbox").hidden=!comments.length;
+ document.getElementById("cm").innerHTML=comments.map(([p,t])=>`<div class="cm">${who(p)}${esc(t)}</div>`).join("");
  draw();
 }
 function chips(id,items,cur,set){const el=document.getElementById(id);el.innerHTML="";
@@ -247,21 +277,20 @@ function drawWall(){
  });
 }
 function draw(){
- const types=[...new Set(D.map(d=>d.type))];
- const keep=["fType","fPerson"].map(i=>document.getElementById(i).scrollLeft);
- requestAnimationFrame(()=>["fType","fPerson"].forEach((i,k)=>document.getElementById(i).scrollLeft=keep[k]));
- chips("fType",[["全部類型",""],...types.map(t=>[t+" "+D.filter(d=>d.type===t).length,t])],ft,v=>ft=v);
- chips("fPerson",[["所有人",""],...people.map(p=>[p+" "+D.filter(d=>d.people.includes(p)).length,p])],fp,v=>fp=v);
+ const keep=document.getElementById("fPerson").scrollLeft;
+ requestAnimationFrame(()=>document.getElementById("fPerson").scrollLeft=keep);
+ chips("fPerson",[...(ft?[[ft+" ✕",ft]]:[]),["所有人",""],...people.map(p=>[p+" "+D.filter(d=>d.people.includes(p)).length,p])],fp,v=>fp=v);
+ if(ft){const x=document.querySelector("#fPerson .chip");x.className="chip on";x.onclick=()=>{ft="";draw()}}
  const list=D.filter(d=>(!ft||d.type===ft)&&(!fp||d.people.includes(fp)));
  drawWall();
- const soon=list.filter(d=>d.when&&d.when.d>=today).sort((a,b)=>a.when.d-b.when.d);
+ const soon=D.filter(d=>d.when&&d.when.d>=today).sort((a,b)=>a.when.d-b.when.d);
  document.getElementById("upcoming").innerHTML=soon.map(d=>`<div class="up"><b>${d.when.d.getMonth()+1}/${d.when.d.getDate()}</b><span>${esc(d.name)}${d.when.guess?"（暫定）":""}</span></div>`).join("")||'<span class="none">還沒有排定日期</span>';
  const by={};list.forEach(d=>(by[d.type]=by[d.type]||[]).push(d));
  const order=[...CATS.map(c=>c.n),"其他"].filter(n=>by[n]);
  document.getElementById("list").innerHTML=order.map(n=>{const c=catOf(n);
-  return `<div class="sec"><h2 style="--img:url('${photo(c.p,900).replace(/&/g,"&amp;")}')">${n}<em>${by[n].length} 個</em></h2><div class="cards">`+
+  return `<div class="sec"><h2 style="--k:${c.k};--y:${c.y||'50%'};--img:url('${photo(c.p,900).replace(/&/g,"&amp;")}')">${n}<em>${by[n].length} 個</em></h2><div class="cards">`+
   by[n].sort((a,b)=>b.people.length-a.people.length).map(d=>
-   `<div class="card">${d.when?`<span class="date">${fmt(d.when)}</span>`:'<span class="date no">日期未定</span>'}<div class="t">${esc(d.name)}</div><div class="f"><div class="av">${d.people.map(who).join("")}</div><div class="lk">${d.links.length?d.links.map(u=>`<a target="_blank" rel="noopener" href="${esc(u)}">${linkLabel(u)} ↗</a>`).join(""):'<span class="nolink">無連結</span>'}</div></div></div>`).join("")+
+   `<div class="card"><div class="t">${esc(d.name)}</div><div class="f"><div class="av">${d.when?`<span class="date">${fmt(d.when)}</span>`:""}${d.people.map(who).join("")}</div><div class="lk">${d.links.map(u=>`<a target="_blank" rel="noopener" href="${esc(u)}">${linkLabel(u)} ↗</a>`).join("")}</div></div></div>`).join("")+
   `</div></div>`}).join("")||'<p class="none">沒有符合的活動</p>';
 }
 </script></body></html>
